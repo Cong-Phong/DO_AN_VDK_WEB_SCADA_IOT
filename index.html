@@ -697,69 +697,81 @@
     // =========================================================================
     // 4. CẬP NHẬT GIAO DIỆN KHI NHẬN DỮ LIỆU TỪ PLC -> STM32 -> ESP32 ĐẨY LÊN
     // =========================================================================
-    function updateFromPLC(data) {
-        const boolVal  = parseInt(data.bool, 10) || 0;
-        const ap_dat   = parseFloat(data.ap_dat) || 0.0;
-        const ts_dat   = parseFloat(data.ts_dat) || 0.0;
-        const ap_thuc  = parseFloat(data.ap_thuc) || 0.0;
-        const ts_thuc  = parseFloat(data.ts_thuc) || 0.0;
-        const ap_uoc   = parseFloat(data.ap_uoc) || 0.0;
-        const sai_so   = parseFloat(data.sai) || 0.0;
+    let lastApDat = 0.0;
+let lastTsDat = 0.0;
 
-        // Giải mã các bit trạng thái Q từ PLC (Holding_Registers[0]) gửi đi:
-        // Bit 8 (%X8): WEB_Q_START | Bit 9 (%X9): WEB_Q_STOP
-        // Bit 10 (%X10): WEB_Q_AUTO | Bit 11 (%X11): WEB_Q_MANUAL
-        // Bit 12 (%X12) hoặc Bit 4 (%X4): WEB_Q_RESET / WEB_I_RESET
-        const qStart  = ((boolVal >> 8)  & 1) === 1;
-        const qStop   = ((boolVal >> 9)  & 1) === 1;
-        const qAuto   = ((boolVal >> 10) & 1) === 1;
-        const qManual = ((boolVal >> 11) & 1) === 1;
-        const qReset  = (((boolVal >> 12) & 1) === 1) || (((boolVal >> 4) & 1) === 1);
+function updateFromPLC(data) {
+    const boolVal  = parseInt(data.bool, 10) || 0;
+    const rawApDat = parseFloat(data.ap_dat);
+    const rawTsDat = parseFloat(data.ts_dat);
+    const ap_thuc  = parseFloat(data.ap_thuc) || 0.0;
+    const ts_thuc  = parseFloat(data.ts_thuc) || 0.0;
+    const ap_uoc   = parseFloat(data.ap_uoc) || 0.0;
+    const sai_so   = parseFloat(data.sai) || 0.0;
 
-        document.getElementById("btn_start").classList.toggle("active", qStart);
-        document.getElementById("btn_stop").classList.toggle("active", qStop);
-        document.getElementById("btn_auto").classList.toggle("active", qAuto);
-        document.getElementById("btn_manual").classList.toggle("active", qManual);
-        document.getElementById("btn_reset").classList.toggle("active", qReset);
-
-        // Cập nhật ô nhập (không ghi đè khi người dùng đang gõ)
-        const inAp = document.getElementById("input_ap_dat");
-        if (document.activeElement !== inAp) {
-            inAp.value = ap_dat.toFixed(2);
-        }
-        const inTs = document.getElementById("input_ts_dat");
-        if (document.activeElement !== inTs) {
-            inTs.value = ts_dat.toFixed(1);
-        }
-
-        // Đồng hồ kim & 2 ô số trên ảnh 3D hiển thị GIÁ TRỊ THỰC TẾ
-        setGaugeValue("gauge_ap_dat", ap_thuc, 2);
-        setGaugeValue("gauge_ts_dat", ts_thuc, 50);
-        document.getElementById("txt_sai_so").innerText  = sai_so.toFixed(3);
-        document.getElementById("svg_ts_thuc").innerText = ts_thuc.toFixed(1) + " Hz";
-        document.getElementById("svg_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
-
-        // Cập nhật biểu đồ Trend
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('vi-VN');
-        const dateTimeStr = now.toLocaleDateString('vi-VN') + " " + timeStr;
-
-        trendChart.data.labels.push(timeStr);
-        trendChart.data.datasets[0].data.push(ap_dat);
-        trendChart.data.datasets[1].data.push(ap_thuc);
-        trendChart.data.datasets[2].data.push(ap_uoc);
-
-        if (trendChart.data.labels.length > maxPts) {
-            trendChart.data.labels.shift();
-            trendChart.data.datasets.forEach(d => d.data.shift());
-        }
-        trendChart.update();
-
-        document.getElementById("td_ap_dat").innerText  = ap_dat.toFixed(2) + " Bar";
-        document.getElementById("td_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
-        document.getElementById("td_ap_uoc").innerText  = ap_uoc.toFixed(2) + " Bar";
-        document.querySelectorAll(".td_datetime").forEach(el => el.innerText = dateTimeStr);
+    // Lưu giữ giá trị đặt gần nhất từ WEB_AP_SUAT_DAT & WEB_TAN_SO_DAT
+    // (ngăn đường Trend_1 và ô nhập bị kéo về 0.00 khi PLC xóa thanh ghi sau 1 chu kỳ)
+    if (!isNaN(rawApDat) && rawApDat > 0) {
+        lastApDat = rawApDat;
     }
+    if (!isNaN(rawTsDat) && rawTsDat > 0) {
+        lastTsDat = rawTsDat;
+    }
+
+    const ap_dat = lastApDat;
+    const ts_dat = lastTsDat;
+
+    // Giải mã các bit trạng thái Q từ PLC (Holding_Registers[0]) gửi đi:
+    const qStart  = ((boolVal >> 8)  & 1) === 1;
+    const qStop   = ((boolVal >> 9)  & 1) === 1;
+    const qAuto   = ((boolVal >> 10) & 1) === 1;
+    const qManual = ((boolVal >> 11) & 1) === 1;
+    const qReset  = (((boolVal >> 12) & 1) === 1) || (((boolVal >> 4) & 1) === 1);
+
+    document.getElementById("btn_start").classList.toggle("active", qStart);
+    document.getElementById("btn_stop").classList.toggle("active", qStop);
+    document.getElementById("btn_auto").classList.toggle("active", qAuto);
+    document.getElementById("btn_manual").classList.toggle("active", qManual);
+    document.getElementById("btn_reset").classList.toggle("active", qReset);
+
+    // Cập nhật ô nhập (không ghi đè khi người dùng đang gõ)
+    const inAp = document.getElementById("input_ap_dat");
+    if (document.activeElement !== inAp) {
+        inAp.value = ap_dat.toFixed(2);
+    }
+    const inTs = document.getElementById("input_ts_dat");
+    if (document.activeElement !== inTs) {
+        inTs.value = ts_dat.toFixed(1);
+    }
+
+    // Đồng hồ kim & 2 ô số trên ảnh 3D hiển thị GIÁ TRỊ THỰC TẾ
+    setGaugeValue("gauge_ap_dat", ap_thuc, 2);
+    setGaugeValue("gauge_ts_dat", ts_thuc, 50);
+    document.getElementById("txt_sai_so").innerText  = sai_so.toFixed(3);
+    document.getElementById("svg_ts_thuc").innerText = ts_thuc.toFixed(1) + " Hz";
+    document.getElementById("svg_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
+
+    // Cập nhật biểu đồ Trend (Trend_1 lấy đúng giá trị WEB_AP_SUAT_DAT)
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('vi-VN');
+    const dateTimeStr = now.toLocaleDateString('vi-VN') + " " + timeStr;
+
+    trendChart.data.labels.push(timeStr);
+    trendChart.data.datasets[0].data.push(ap_dat);
+    trendChart.data.datasets[1].data.push(ap_thuc);
+    trendChart.data.datasets[2].data.push(ap_uoc);
+
+    if (trendChart.data.labels.length > maxPts) {
+        trendChart.data.labels.shift();
+        trendChart.data.datasets.forEach(d => d.data.shift());
+    }
+    trendChart.update();
+
+    document.getElementById("td_ap_dat").innerText  = ap_dat.toFixed(2) + " Bar";
+    document.getElementById("td_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
+    document.getElementById("td_ap_uoc").innerText  = ap_uoc.toFixed(2) + " Bar";
+    document.querySelectorAll(".td_datetime").forEach(el => el.innerText = dateTimeStr);
+}
 
     // =========================================================================
     // 5. KẾT NỐI MQTT (WSS PORT 8884 + SSL + TỰ ĐỘNG KẾT NỐI LẠI)
