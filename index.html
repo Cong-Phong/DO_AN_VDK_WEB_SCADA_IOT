@@ -702,24 +702,12 @@ let lastTsDat = 0.0;
 
 function updateFromPLC(data) {
     const boolVal  = parseInt(data.bool, 10) || 0;
-    const rawApDat = parseFloat(data.ap_dat);
-    const rawTsDat = parseFloat(data.ts_dat);
+    const ap_dat   = parseFloat(data.ap_dat) || 0.0; // Lấy trực tiếp từ WEB_AP_SUAT_DAT
+    const ts_dat   = parseFloat(data.ts_dat) || 0.0; // Lấy trực tiếp từ WEB_TAN_SO_DAT
     const ap_thuc  = parseFloat(data.ap_thuc) || 0.0;
     const ts_thuc  = parseFloat(data.ts_thuc) || 0.0;
     const ap_uoc   = parseFloat(data.ap_uoc) || 0.0;
     const sai_so   = parseFloat(data.sai) || 0.0;
-
-    // Lưu giữ giá trị đặt gần nhất từ WEB_AP_SUAT_DAT & WEB_TAN_SO_DAT
-    // (ngăn đường Trend_1 và ô nhập bị kéo về 0.00 khi PLC xóa thanh ghi sau 1 chu kỳ)
-    if (!isNaN(rawApDat) && rawApDat > 0) {
-        lastApDat = rawApDat;
-    }
-    if (!isNaN(rawTsDat) && rawTsDat > 0) {
-        lastTsDat = rawTsDat;
-    }
-
-    const ap_dat = lastApDat;
-    const ts_dat = lastTsDat;
 
     // Giải mã các bit trạng thái Q từ PLC (Holding_Registers[0]) gửi đi:
     const qStart  = ((boolVal >> 8)  & 1) === 1;
@@ -751,7 +739,7 @@ function updateFromPLC(data) {
     document.getElementById("svg_ts_thuc").innerText = ts_thuc.toFixed(1) + " Hz";
     document.getElementById("svg_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
 
-    // Cập nhật biểu đồ Trend (Trend_1 lấy đúng giá trị WEB_AP_SUAT_DAT)
+    // Cập nhật biểu đồ Trend (Trend_1 lấy trực tiếp giá trị WEB_AP_SUAT_DAT)
     const now = new Date();
     const timeStr = now.toLocaleTimeString('vi-VN');
     const dateTimeStr = now.toLocaleDateString('vi-VN') + " " + timeStr;
@@ -772,7 +760,6 @@ function updateFromPLC(data) {
     document.getElementById("td_ap_uoc").innerText  = ap_uoc.toFixed(2) + " Bar";
     document.querySelectorAll(".td_datetime").forEach(el => el.innerText = dateTimeStr);
 }
-
     // =========================================================================
     // 5. KẾT NỐI MQTT (WSS PORT 8884 + SSL + TỰ ĐỘNG KẾT NỐI LẠI)
     // =========================================================================
