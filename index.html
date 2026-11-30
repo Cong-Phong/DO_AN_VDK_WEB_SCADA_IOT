@@ -42,7 +42,7 @@
             padding: 4px 8px;
             gap: 8px;
             border-bottom: 1px solid #aaa;
-            height: 62px;
+            min-height: 62px;
         }
         .banner-fee {
             background: linear-gradient(90deg, #d8f3f8, #b2ebf2);
@@ -50,7 +50,7 @@
             align-items: center;
             padding: 4px 8px;
             gap: 8px;
-            height: 58px;
+            min-height: 58px;
         }
         .logo-img {
             width: 48px;
@@ -100,6 +100,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 8px;
             color: #e60000;
             font-weight: 700;
             font-size: 13.5px;
@@ -144,6 +145,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             flex: 1;
             min-height: 160px;
         }
@@ -158,8 +160,9 @@
         }
         .ctrl-row {
             display: flex;
-            gap: 20px;
+            gap: 14px;
             justify-content: center;
+            flex-wrap: wrap;
         }
         .wincc-btn {
             background-color: #9e9e9e;
@@ -207,49 +210,70 @@
             box-shadow: 0 0 14px #ffd600, inset 0 0 6px #fff;
         }
 
-        /* Ô nhập I/O Field chuẩn WinCC */
+        /* Ô nhập I/O Field chuẩn WinCC + Nút Gửi cảm ứng */
         .io-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-weight: bold;
             font-size: 13.5px;
             color: #111;
+            flex-wrap: wrap;
         }
         .wincc-input-wrap {
             position: relative;
             display: inline-flex;
             align-items: center;
+            gap: 5px;
         }
         .wincc-input {
             background: #ffffff;
             border: 2px solid #222;
             box-shadow: inset 1px 1px 3px rgba(0,0,0,0.35);
-            width: 105px;
-            height: 34px;
-            font-size: 15px;
+            width: 86px;
+            height: 36px;
+            font-size: 16px;
             font-weight: bold;
             text-align: center;
             color: #000;
             outline: none;
-            padding: 2px 6px;
+            padding: 2px 4px;
+            user-select: text;
+            -webkit-user-select: text;
         }
         .wincc-input:focus {
             background: #fffde7;
             border-color: #d50000;
         }
         .unit-tag {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: bold;
             color: #333;
-            margin-left: 4px;
+        }
+        .send-sp-btn {
+            background-color: #1976d2;
+            color: #fff;
+            border: 2px solid #0d47a1;
+            border-radius: 3px;
+            height: 36px;
+            padding: 0 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 1px 1px 1px #64b5f6;
+        }
+        .send-sp-btn:active {
+            transform: translateY(1px);
+            background-color: #0d47a1;
         }
 
         /* Nút 30Hz, 40Hz, 50Hz */
         .hz-row {
             display: flex;
-            gap: 12px;
-            margin-top: 22px;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .hz-btn {
             background-color: #338a5c;
@@ -258,8 +282,8 @@
             border-radius: 3px;
             font-size: 14.5px;
             font-weight: bold;
-            width: 96px;
-            height: 36px;
+            width: 90px;
+            height: 38px;
             cursor: pointer;
             touch-action: none;
             box-shadow: inset 1px 1px 1px #66bb8e;
@@ -275,8 +299,8 @@
 
         /* Đồng hồ Gauge */
         .gauge-holder {
-            width: 130px;
-            height: 130px;
+            width: 126px;
+            height: 126px;
             flex-shrink: 0;
         }
 
@@ -297,12 +321,18 @@
             padding: 6px;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         .chart-canvas-wrap {
             background: #ebebeb;
             border: 1px solid #999;
             height: 340px;
             padding: 4px;
+            position: relative;
+        }
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
         }
         .wincc-table {
             width: 100%;
@@ -315,11 +345,11 @@
             background: #8e8e8e;
             color: #fff;
             text-align: left;
-            padding: 3px 6px;
+            padding: 4px 6px;
             border: 1px solid #666;
         }
         .wincc-table td {
-            padding: 3px 6px;
+            padding: 4px 6px;
             border: 1px solid #ccc;
             font-weight: bold;
             color: #1f3a93;
@@ -338,6 +368,7 @@
             align-items: center;
             justify-content: center;
             padding: 0;
+            min-width: 0;
         }
         .mimic-img-wrap {
             position: relative;
@@ -365,7 +396,7 @@
             z-index: 5;
         }
         .error-num {
-            padding: 6px 4px;
+            padding: 5px 4px;
             font-weight: bold;
             font-size: 14px;
             border-bottom: 2px solid #222;
@@ -373,7 +404,7 @@
         }
         .error-title {
             background: #8db6e2;
-            padding: 5px 4px;
+            padding: 4px;
             font-weight: bold;
             font-size: 11.5px;
         }
@@ -395,14 +426,91 @@
             top: 40.0%;
             width: 9.8%;
             height: 6.0%;
-            font-size: clamp(10px, 1.05vw, 15px);
+            font-size: clamp(9px, 1.05vw, 15px);
         }
         .overlay-bar {
             left: 77.2%;
             top: 35.4%;
             width: 21.0%;
             height: 7.2%;
-            font-size: clamp(11px, 1.25vw, 18px);
+            font-size: clamp(10px, 1.25vw, 18px);
+        }
+
+        /* ==================== 4. RESPONSIVE ĐIỆN THOẠI & TABLET ==================== */
+        @media (max-width: 900px) {
+            body {
+                padding: 4px;
+            }
+            .header-row {
+                grid-template-columns: 1fr;
+            }
+            .logo-col, .title-col {
+                border-right: none;
+                border-bottom: 2px solid #111;
+            }
+            .title-col h1 {
+                font-size: 24px;
+                margin-bottom: 6px;
+            }
+            .title-col h2 {
+                font-size: 13.5px;
+            }
+            .info-col {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            .mid-row {
+                grid-template-columns: 1fr;
+            }
+            .panel {
+                border-right: none;
+                border-bottom: 2px solid #111;
+            }
+            .panel:last-child {
+                border-bottom: none;
+            }
+            .panel-body {
+                min-height: auto;
+                padding: 12px;
+                justify-content: space-around;
+            }
+            .wincc-btn {
+                width: 96px;
+                height: 44px;
+                font-size: 15px;
+            }
+            .hz-btn {
+                width: 82px;
+                height: 38px;
+                font-size: 14px;
+            }
+            .gauge-holder {
+                width: 112px;
+                height: 112px;
+            }
+            .bottom-row {
+                grid-template-columns: 1fr;
+            }
+            .chart-canvas-wrap {
+                height: 250px;
+            }
+            .overlay-hz {
+                font-size: 2.3vw;
+            }
+            .overlay-bar {
+                font-size: 2.8vw;
+            }
+            .error-box {
+                width: 86px;
+            }
+            .error-num {
+                font-size: 12px;
+                padding: 3px;
+            }
+            .error-title {
+                font-size: 10px;
+                padding: 3px;
+            }
         }
     </style>
 </head>
@@ -475,10 +583,12 @@
                 <div class="io-row">
                     <span>Nhập áp suất:</span>
                     <div class="wincc-input-wrap">
-                        <input type="number" id="input_ap_dat" class="wincc-input" value="0.00" step="0.05" min="0" max="2"
-                               title="Gõ WEB_AP_SUAT_DAT rồi nhấn Enter để gửi xuống PLC"
-                               onkeydown="if(event.key==='Enter'){ sendSetpoint('P'); this.blur(); }">
+                        <input type="text" inputmode="decimal" id="input_ap_dat" class="wincc-input" value="0.00"
+                               title="Gõ WEB_AP_SUAT_DAT rồi bấm Gửi hoặc Enter"
+                               onchange="sendSetpoint('P')"
+                               onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendSetpoint('P'); this.blur(); }">
                         <span class="unit-tag">Bar</span>
+                        <button type="button" class="send-sp-btn" onclick="sendSetpoint('P')">Gửi</button>
                     </div>
                 </div>
                 <div class="gauge-holder" id="gauge_ap_dat"></div>
@@ -493,10 +603,12 @@
                     <div class="io-row" style="justify-content: center;">
                         <span>Nhập tần số:</span>
                         <div class="wincc-input-wrap">
-                            <input type="number" id="input_ts_dat" class="wincc-input" value="0.0" step="0.5" min="0" max="50"
-                                   title="Gõ WEB_TAN_SO_DAT rồi nhấn Enter để gửi xuống PLC"
-                                   onkeydown="if(event.key==='Enter'){ sendSetpoint('F'); this.blur(); }">
+                            <input type="text" inputmode="decimal" id="input_ts_dat" class="wincc-input" value="0.0"
+                                   title="Gõ WEB_TAN_SO_DAT rồi bấm Gửi hoặc Enter"
+                                   onchange="sendSetpoint('F')"
+                                   onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendSetpoint('F'); this.blur(); }">
                             <span class="unit-tag">Hz</span>
+                            <button type="button" class="send-sp-btn" onclick="sendSetpoint('F')">Gửi</button>
                         </div>
                     </div>
                     <div class="hz-row">
@@ -517,36 +629,38 @@
             <div class="chart-canvas-wrap">
                 <canvas id="scadaTrendChart"></canvas>
             </div>
-            <table class="wincc-table">
-                <thead>
-                    <tr>
-                        <th style="width: 24%;">Trend</th>
-                        <th style="width: 38%;">Tag connection</th>
-                        <th style="width: 16%;">Value</th>
-                        <th style="width: 22%;">Date/time</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="trend-dot" style="background:#e60000;"></span>Trend_1 (Đặt)</td>
-                        <td>WEB_AP_SUAT_DAT</td>
-                        <td id="td_ap_dat">0.00 Bar</td>
-                        <td class="td_datetime">--/--/---- --:--:--</td>
-                    </tr>
-                    <tr>
-                        <td><span class="trend-dot" style="background:#00b050;"></span>Trend_2 (Thực tế)</td>
-                        <td>WEB_AP_SUAT_THUC_TE</td>
-                        <td id="td_ap_thuc">0.00 Bar</td>
-                        <td class="td_datetime">--/--/---- --:--:--</td>
-                    </tr>
-                    <tr>
-                        <td><span class="trend-dot" style="background:#0070c0;"></span>Trend_3 (Ước lượng)</td>
-                        <td>WEB_AP_SUAT_UOC_LUONG</td>
-                        <td id="td_ap_uoc">0.00 Bar</td>
-                        <td class="td_datetime">--/--/---- --:--:--</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-scroll">
+                <table class="wincc-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">Trend</th>
+                            <th style="width: 38%;">Tag connection</th>
+                            <th style="width: 16%;">Value</th>
+                            <th style="width: 22%;">Date/time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="trend-dot" style="background:#e60000;"></span>Trend_1 (Đặt)</td>
+                            <td>WEB_AP_SUAT_DAT</td>
+                            <td id="td_ap_dat">0.00 Bar</td>
+                            <td class="td_datetime">--/--/---- --:--:--</td>
+                        </tr>
+                        <tr>
+                            <td><span class="trend-dot" style="background:#00b050;"></span>Trend_2 (Thực tế)</td>
+                            <td>WEB_AP_SUAT_THUC_TE</td>
+                            <td id="td_ap_thuc">0.00 Bar</td>
+                            <td class="td_datetime">--/--/---- --:--:--</td>
+                        </tr>
+                        <tr>
+                            <td><span class="trend-dot" style="background:#0070c0;"></span>Trend_3 (Ước lượng)</td>
+                            <td>WEB_AP_SUAT_UOC_LUONG</td>
+                            <td id="td_ap_uoc">0.00 Bar</td>
+                            <td class="td_datetime">--/--/---- --:--:--</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- MÔ PHỎNG HỆ THỐNG TRẠM BƠM (ẢNH 3D) -->
@@ -697,69 +811,70 @@
     // =========================================================================
     // 4. CẬP NHẬT GIAO DIỆN KHI NHẬN DỮ LIỆU TỪ PLC -> STM32 -> ESP32 ĐẨY LÊN
     // =========================================================================
-    let lastApDat = 0.0;
-let lastTsDat = 0.0;
+    let lockApUntil = 0;
+    let lockTsUntil = 0;
 
-function updateFromPLC(data) {
-    const boolVal  = parseInt(data.bool, 10) || 0;
-    const ap_dat   = parseFloat(data.ap_dat) || 0.0; // Lấy trực tiếp từ WEB_AP_SUAT_DAT
-    const ts_dat   = parseFloat(data.ts_dat) || 0.0; // Lấy trực tiếp từ WEB_TAN_SO_DAT
-    const ap_thuc  = parseFloat(data.ap_thuc) || 0.0;
-    const ts_thuc  = parseFloat(data.ts_thuc) || 0.0;
-    const ap_uoc   = parseFloat(data.ap_uoc) || 0.0;
-    const sai_so   = parseFloat(data.sai) || 0.0;
+    function updateFromPLC(data) {
+        const boolVal  = parseInt(data.bool, 10) || 0;
+        const ap_dat   = parseFloat(data.ap_dat) || 0.0; // Lấy trực tiếp từ WEB_AP_SUAT_DAT
+        const ts_dat   = parseFloat(data.ts_dat) || 0.0; // Lấy trực tiếp từ WEB_TAN_SO_DAT
+        const ap_thuc  = parseFloat(data.ap_thuc) || 0.0;
+        const ts_thuc  = parseFloat(data.ts_thuc) || 0.0;
+        const ap_uoc   = parseFloat(data.ap_uoc) || 0.0;
+        const sai_so   = parseFloat(data.sai) || 0.0;
 
-    // Giải mã các bit trạng thái Q từ PLC (Holding_Registers[0]) gửi đi:
-    const qStart  = ((boolVal >> 8)  & 1) === 1;
-    const qStop   = ((boolVal >> 9)  & 1) === 1;
-    const qAuto   = ((boolVal >> 10) & 1) === 1;
-    const qManual = ((boolVal >> 11) & 1) === 1;
-    const qReset  = (((boolVal >> 12) & 1) === 1) || (((boolVal >> 4) & 1) === 1);
+        // Giải mã các bit trạng thái Q từ PLC (Holding_Registers[0]) gửi đi:
+        const qStart  = ((boolVal >> 8)  & 1) === 1;
+        const qStop   = ((boolVal >> 9)  & 1) === 1;
+        const qAuto   = ((boolVal >> 10) & 1) === 1;
+        const qManual = ((boolVal >> 11) & 1) === 1;
+        const qReset  = (((boolVal >> 12) & 1) === 1) || (((boolVal >> 4) & 1) === 1);
 
-    document.getElementById("btn_start").classList.toggle("active", qStart);
-    document.getElementById("btn_stop").classList.toggle("active", qStop);
-    document.getElementById("btn_auto").classList.toggle("active", qAuto);
-    document.getElementById("btn_manual").classList.toggle("active", qManual);
-    document.getElementById("btn_reset").classList.toggle("active", qReset);
+        document.getElementById("btn_start").classList.toggle("active", qStart);
+        document.getElementById("btn_stop").classList.toggle("active", qStop);
+        document.getElementById("btn_auto").classList.toggle("active", qAuto);
+        document.getElementById("btn_manual").classList.toggle("active", qManual);
+        document.getElementById("btn_reset").classList.toggle("active", qReset);
 
-    // Cập nhật ô nhập (không ghi đè khi người dùng đang gõ)
-    const inAp = document.getElementById("input_ap_dat");
-    if (document.activeElement !== inAp) {
-        inAp.value = ap_dat.toFixed(2);
+        // Cập nhật ô nhập (không ghi đè khi người dùng đang gõ hoặc vừa bấm Gửi trên điện thoại)
+        const inAp = document.getElementById("input_ap_dat");
+        if (document.activeElement !== inAp && Date.now() > lockApUntil) {
+            inAp.value = ap_dat.toFixed(2);
+        }
+        const inTs = document.getElementById("input_ts_dat");
+        if (document.activeElement !== inTs && Date.now() > lockTsUntil) {
+            inTs.value = ts_dat.toFixed(1);
+        }
+
+        // Đồng hồ kim & 2 ô số trên ảnh 3D hiển thị GIÁ TRỊ THỰC TẾ
+        setGaugeValue("gauge_ap_dat", ap_thuc, 2);
+        setGaugeValue("gauge_ts_dat", ts_thuc, 50);
+        document.getElementById("txt_sai_so").innerText  = sai_so.toFixed(3);
+        document.getElementById("svg_ts_thuc").innerText = ts_thuc.toFixed(1) + " Hz";
+        document.getElementById("svg_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
+
+        // Cập nhật biểu đồ Trend (Trend_1 lấy trực tiếp giá trị WEB_AP_SUAT_DAT)
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('vi-VN');
+        const dateTimeStr = now.toLocaleDateString('vi-VN') + " " + timeStr;
+
+        trendChart.data.labels.push(timeStr);
+        trendChart.data.datasets[0].data.push(ap_dat);
+        trendChart.data.datasets[1].data.push(ap_thuc);
+        trendChart.data.datasets[2].data.push(ap_uoc);
+
+        if (trendChart.data.labels.length > maxPts) {
+            trendChart.data.labels.shift();
+            trendChart.data.datasets.forEach(d => d.data.shift());
+        }
+        trendChart.update();
+
+        document.getElementById("td_ap_dat").innerText  = ap_dat.toFixed(2) + " Bar";
+        document.getElementById("td_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
+        document.getElementById("td_ap_uoc").innerText  = ap_uoc.toFixed(2) + " Bar";
+        document.querySelectorAll(".td_datetime").forEach(el => el.innerText = dateTimeStr);
     }
-    const inTs = document.getElementById("input_ts_dat");
-    if (document.activeElement !== inTs) {
-        inTs.value = ts_dat.toFixed(1);
-    }
 
-    // Đồng hồ kim & 2 ô số trên ảnh 3D hiển thị GIÁ TRỊ THỰC TẾ
-    setGaugeValue("gauge_ap_dat", ap_thuc, 2);
-    setGaugeValue("gauge_ts_dat", ts_thuc, 50);
-    document.getElementById("txt_sai_so").innerText  = sai_so.toFixed(3);
-    document.getElementById("svg_ts_thuc").innerText = ts_thuc.toFixed(1) + " Hz";
-    document.getElementById("svg_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
-
-    // Cập nhật biểu đồ Trend (Trend_1 lấy trực tiếp giá trị WEB_AP_SUAT_DAT)
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString('vi-VN');
-    const dateTimeStr = now.toLocaleDateString('vi-VN') + " " + timeStr;
-
-    trendChart.data.labels.push(timeStr);
-    trendChart.data.datasets[0].data.push(ap_dat);
-    trendChart.data.datasets[1].data.push(ap_thuc);
-    trendChart.data.datasets[2].data.push(ap_uoc);
-
-    if (trendChart.data.labels.length > maxPts) {
-        trendChart.data.labels.shift();
-        trendChart.data.datasets.forEach(d => d.data.shift());
-    }
-    trendChart.update();
-
-    document.getElementById("td_ap_dat").innerText  = ap_dat.toFixed(2) + " Bar";
-    document.getElementById("td_ap_thuc").innerText = ap_thuc.toFixed(2) + " Bar";
-    document.getElementById("td_ap_uoc").innerText  = ap_uoc.toFixed(2) + " Bar";
-    document.querySelectorAll(".td_datetime").forEach(el => el.innerText = dateTimeStr);
-}
     // =========================================================================
     // 5. KẾT NỐI MQTT (WSS PORT 8884 + SSL + TỰ ĐỘNG KẾT NỐI LẠI)
     // =========================================================================
@@ -856,6 +971,7 @@ function updateFromPLC(data) {
 
         if (typeof freqVal === "number") {
             document.getElementById("input_ts_dat").value = freqVal.toFixed(1);
+            lockTsUntil = Date.now() + 1500;
         }
     }
 
@@ -876,16 +992,38 @@ function updateFromPLC(data) {
     window.addEventListener("pointercancel", releaseBtn);
     window.addEventListener("blur", releaseBtn);
 
-    // Gửi Setpoint áp suất (P:1.25) hoặc tần số (F:30.0) - luôn đủ đúng 6 ký tự
+    // Gửi Setpoint áp suất (P:1.25) hoặc tần số (F:30.0) - hỗ trợ cả dấu phẩy trên điện thoại
+    let lastSentP = 0;
+    let lastSentF = 0;
+
     function sendSetpoint(type) {
+        const now = Date.now();
         let payload = "";
+
         if (type === "P") {
-            const val = Math.max(0, Math.min(2, parseFloat(document.getElementById("input_ap_dat").value) || 0));
+            if (now - lastSentP < 250) return;
+            const inAp = document.getElementById("input_ap_dat");
+            const raw = inAp.value.trim().replace(",", ".");
+            const parsed = parseFloat(raw);
+            const val = Math.max(0, Math.min(2, isNaN(parsed) ? 0 : parsed));
+
+            inAp.value = val.toFixed(2);
+            lockApUntil = now + 1500;
+            lastSentP = now;
             payload = "P:" + val.toFixed(2);
         } else if (type === "F") {
-            const val = Math.max(0, Math.min(50, parseFloat(document.getElementById("input_ts_dat").value) || 0));
+            if (now - lastSentF < 250) return;
+            const inTs = document.getElementById("input_ts_dat");
+            const raw = inTs.value.trim().replace(",", ".");
+            const parsed = parseFloat(raw);
+            const val = Math.max(0, Math.min(50, isNaN(parsed) ? 0 : parsed));
+
+            inTs.value = val.toFixed(1);
+            lockTsUntil = now + 1500;
+            lastSentF = now;
             payload = "F:" + val.toFixed(1).padStart(4, "0");
         }
+
         publishCmd(payload);
     }
 </script>
